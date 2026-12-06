@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>අබේසිංහ වෙළෙඳසැල</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f7ff;color:#222;
+}
+header{
+ background:#0754a5;color:white;
+ text-align:center;padding:25px 10px;
+}
+header h1{margin:0;font-size:30px}
+nav{
+ background:#063b79;padding:15px;
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:22px;
+}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{
+ background:linear-gradient(120deg,#0876d8,#66b7ff);
+ color:white;text-align:center;padding:65px 15px;
+}
+.hero h2{font-size:35px}
+.btn{
+ display:inline-block;background:#fff;color:#0754a5;
+ padding:13px 25px;border-radius:8px;
+ text-decoration:none;font-weight:bold;margin-top:15px;
+ border:0;cursor:pointer;
+}
+.container{padding:35px 18px;text-align:center}
+.search{
+ padding:13px;width:min(450px,95%);
+ border:1px solid #aaa;border-radius:10px;
+ font-size:16px;margin:20px 0;
+}
+.categories{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:10px;
+}
+.categories button{
+ background:#0754a5;color:white;border:0;
+ padding:11px 17px;border-radius:20px;
+ cursor:pointer;
+}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:18px;margin-top:25px;
+}
+.product{
+ background:white;padding:22px 12px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0001;
+}
+.product .emoji{font-size:48px}
+.product h3{color:#0754a5}
+.product button{
+ background:#0875dc;color:white;border:0;
+ border-radius:7px;padding:11px 16px;
+ cursor:pointer;
+}
+.product button:disabled{opacity:.6}
+#cart{
+ background:white;padding:20px;
+ border-radius:12px;max-width:600px;
+ margin:20px auto;text-align:left;
+}
+.contact{
+ background:#0754a5;color:white;
+ text-align:center;padding:35px 15px;
+}
+.contact a{color:white}
+footer{
+ background:#063b79;color:white;
+ text-align:center;padding:18px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏪 අබේසිංහ වෙළෙඳසැල</h1>
+<p>ඔබගේ විශ්වාසවන්ත සුපිරි වෙළෙඳසැල</p>
+</header>
+
+<nav>
+<a href="#home">මුල් පිටුව</a>
+<a href="#products">භාණ්ඩ</a>
+<a href="#cart">🛒 Cart</a>
+<a href="#contact">අප අමතන්න</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>ආයුබෝවන්!</h2>
+<p>ඔබට අවශ්‍ය සියලුම භාණ්ඩ එකම තැනකින්.</p>
+<p>අබේසිංහ වෙළෙඳසැල වෙත සාදරයෙන් පිළිගනිමු!</p>
+<a href="#products" class="btn">භාණ්ඩ බලන්න</a>
+</section>
+
+<section class="container" id="products">
+<h2>🛍️ අපගේ භාණ්ඩ</h2>
+
+<input class="search" id="search"
+placeholder="භාණ්ඩයක් සොයන්න..."
+oninput="renderProducts()">
+
+<div class="categories">
+<button onclick="setCategory('සියල්ල')">සියල්ල</button>
+<button onclick="setCategory('ආහාර')">ආහාර</button>
+<button onclick="setCategory('බීම')">බීම</button>
+<button onclick="setCategory('ගෘහ භාණ්ඩ')">ගෘහ භාණ්ඩ</button>
+<button onclick="setCategory('අනෙකුත්')">අනෙකුත්</button>
+</div>
+
+<div class="products" id="productsList"></div>
+</section>
+
+<section class="container">
+<h2>🛒 ඔබගේ Shopping Cart</h2>
+<div id="cart">
+<p>තවම භාණ්ඩ එකතු කර නැත.</p>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>📞 අප අමතන්න</h2>
+<h3>අබේසිංහ වෙළෙඳසැල</h3>
+<p>📱 දුරකථන අංකය: 0704486300</p>
+<p>📍 505/නිකපිටිය, කොට්ටපිටිය</p>
+<a href="tel:0704486300" class="btn">දැන් අමතන්න</a>
+</section>
+
+<footer>
+<p>© 2026 අබේසිංහ වෙළෙඳසැල</p>
+<p>ඔබගේ විශ්වාසය අපගේ ශක්තියයි ❤️</p>
+</footer>
+
+<script>
+const items=[
+ {name:"සම්බා හාල්",emoji:"🍚",cat:"ආහාර"},
+ {name:"නාඩු හාල්",emoji:"🌾",cat:"ආහාර"},
+ {name:"සීනි",emoji:"🍬",cat:"ආහාර"},
+ {name:"පරිප්පු",emoji:"🥣",cat:"ආහාර"},
+ {name:"බිස්කට්",emoji:"🍪",cat:"ආහාර"},
+ {name:"කිරිපිටි",emoji:"🥛",cat:"ආහාර"},
+ {name:"බීම වර්ග",emoji:"🥤",cat:"බීම"},
+ {name:"වතුර බෝතල්",emoji:"💧",cat:"බීම"},
+ {name:"සබන්",emoji:"🧼",cat:"ගෘහ භාණ්ඩ"},
+ {name:"රෙදි සෝදන කුඩු",emoji:"🧺",cat:"ගෘහ භාණ්ඩ"},
+ {name:"දත් බුරුසු",emoji:"🪥",cat:"අනෙකුත්"},
+ {name:"පෑන්",emoji:"🖊️",cat:"අනෙකුත්"}
+];
+
+let category="සියල්ල";
+let cart=[];
+
+function setCategory(c){
+ category=c;
+ renderProducts();
+}
+
+function renderProducts(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const list=document.getElementById("productsList");
+ const filtered=items.filter(p=>
+ (category==="සියල්ල"||p.cat===category)&&
+ p.name.toLowerCase().includes(search)
+ );
+ list.innerHTML=filtered.map(p=>`
+ <div class="product">
+ <div class="emoji">${p.emoji}</div>
+ <h3>${p.name}</h3>
+ <p>${p.cat}</p>
+ <p>මිල විමසන්න</p>
+ <button onclick="addCart('${p.name}')">Cart එකට දාන්න</button>
+ </div>
+ `).join("")||"<p>භාණ්ඩ හමු නොවීය.</p>";
+}
+
+function addCart(name){
+ const item=cart.find(p=>p.name===name);
+ if(item)item.qty++;
+ else cart.push({name,qty:1});
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cart");
+ if(cart.length===0){
+ box.innerHTML="<p>තවම භාණ්ඩ එකතු කර නැත.</p>";
+ return;
+ }
+ box.innerHTML=cart.map((p,i)=>`
+ <p>${p.name} - ${p.qty}
+ <button onclick="removeItem(${i})">ඉවත් කරන්න</button></p>
+ `).join("")+
+ `<button class="btn" onclick="orderNow()">ඇණවුම ලබා දෙන්න</button>`;
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ renderCart();
+}
+
+function orderNow(){
+ const message="අබේසිංහ වෙළෙඳසැලට ඇණවුමක්:\n"+
+ cart.map(p=>p.name+" x "+p.qty).join("\n");
+ const url="https://wa.me/94704486300?text="+
+ encodeURIComponent(message);
+ window.open(url,"_blank");
+}
+
+renderProducts();
+</script>
+</body>
+</html>
